@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Write one line in the voice of an alarm clock that gave up.
 
-The excuse is a short chronology, not a complaint: nine snoozes, then
-yesterday's throw across the room, then this morning's landing. The
-clock did not fail to ring, it landed face-down at 7:00 and chose
-peace, which is the twist the whole line is built to land last.
+The excuse is a promotion, not a failure: nine snoozes and one throw
+taught the clock its real job. It did not break, it promoted itself
+to a very quiet paperweight, and that job title lands last as the
+twist the whole line is built to deliver.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "After nine snoozes and yesterday's throw across the room, "
-    "I landed face-down at 7:00 today and chose peace."
+    "You wanted a wake-up call, but after nine snoozes and one throw, "
+    "I promoted myself to a very quiet paperweight."
 )
+EXPECTED_WORDS = 20
 
 
 def validate(line: str) -> None:
@@ -21,15 +22,14 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 200, "the gate allows 1 to 200 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # Concrete alarm-clock detail carries the excuse: the snooze count,
-    # the throw, and the exact hour that never rang.
+    # Concrete alarm-clock detail carries the excuse: the counted
+    # snoozes and the throw that ended the argument.
     assert "nine snoozes" in line, "the counted snooze detail"
-    assert "throw across the room" in line, "the physical detail"
-    assert "7:00" in line, "the hour that never happened"
-    # The payoff lands last: the clock chose peace over ringing.
-    assert line.endswith("and chose peace."), "payoff last"
-    assert len(line) == 107, "the tightened final length, no drift"
-    assert len(line.split()) == 18, "eighteen words, no filler"
+    assert "one throw" in line, "the physical detail"
+    # The payoff lands last: the clock promoted itself out of ringing.
+    assert line.endswith("very quiet paperweight."), "payoff last"
+    assert len(line) == 111, "the final length, no drift"
+    assert len(line.split()) == EXPECTED_WORDS, "twenty words, no filler"
 
 
 def main() -> None:
